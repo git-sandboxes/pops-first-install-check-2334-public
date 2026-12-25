@@ -1,0 +1,9 @@
+# Trial gate: always fails, so nothing below it may run
+name: arrival-gate
+on:
+  workflow_call:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "gate failed on purpose" && exit 1

@@ -41,13 +41,13 @@
 # - The version is always synced automatically to the highest one
 # ===================================================================
 
-version: "0.0.1"
+version: "1.0.0"
 version_code: 1 # app build number
-project_types: ["spring"]   # array of types, first entry is primary, safe to edit by hand
+project_types: ["flutter"]   # array of types, first entry is primary, safe to edit by hand
 project_paths:                # project folder per type (relative to the repo root)
-  spring: "."   # build.gradle
+  flutter: "."   # pubspec.yaml
 metadata:
-  last_updated: "2026-12-25 11:38:39"
+  last_updated: "2026-12-25 13:55:15"
   last_updated_by: "SUH SAECHAN"
   default_branch: "main"
   development_branch: "main"
@@ -57,14 +57,16 @@ metadata:
   integration_date: "2026-12-25"
   template:
     source: "projectops"
-    version: "4.208.7"
+    version: "4.209.1"
     mode: "full"   # install scope (full/version/workflows), used when re-running update mode
     integrated_date: "2026-12-25"
     last_update_date: "2026-12-25"
     options:
-      intent: "library"   # project kind (app/library/both/none/manual), drives the deploy questions
+      release_gate:
+        workflow: arrival-gate.yaml
+      intent: "none"   # project kind (app/library/both/none/manual), drives the deploy questions
       deploy: "none"
-      publish: ["nexus"]
+      publish: []
       secret_backup: false
       semver_auto: true   # decide the version bump from commit titles (false means always patch)
       projects_sync: false   # include the GitHub Projects status sync workflow
@@ -79,3 +81,8 @@ metadata:
       changelog:
         provider: "commit"
         base_url: ""
+
+deploy:                          # deploy settings remembered by the wizard (non-sensitive, safe to edit by hand)
+  flutter:
+    APP_ARTIFACT_NAME: "gateapp"
+    JAVA_VERSION: "17"
